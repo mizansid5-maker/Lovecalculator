@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1000% Love Calculator 💖</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff6a88,#ff99ac,#a18cd1,#fbc2eb);
+background-size:400% 400%;
+animation:bgMove 12s ease infinite;
+overflow:hidden;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+width:92%;
+max-width:420px;
+padding:30px;
+border-radius:28px;
+background:rgba(255,255,255,0.18);
+backdrop-filter:blur(25px);
+box-shadow:0 15px 50px rgba(0,0,0,0.4);
+text-align:center;
+color:white;
+}
+
+h1{font-size:22px;margin-bottom:18px;}
+
+input,select{
+width:100%;
+padding:12px;
+border:none;
+border-radius:20px;
+margin-bottom:12px;
+outline:none;
+font-size:14px;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:25px;
+background:white;
+color:#ff4b5c;
+font-weight:bold;
+font-size:15px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{transform:scale(1.05);}
+
+.result{
+margin-top:20px;
+font-size:14px;
+line-height:1.6;
+min-height:140px;
+white-space:pre-line;
+}
+
+.score{
+font-size:34px;
+font-weight:bold;
+background:linear-gradient(90deg,#ff00cc,#ff4b5c,#00ffff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.1);}
+}
+
+.heart{
+position:fixed;
+font-size:22px;
+animation:floatUp 4s linear forwards;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0) scale(0.5);opacity:1;}
+100%{transform:translateY(-250px) scale(1.3);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="/Title Track Saiyaara 128 Kbps (1).mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+<h1>💖 Ultimate Smart Love Calculator</h1>
+
+<input type="text" id="herName" placeholder="Enter Her Name">
+<select id="zodiac">
+<option value="">Select Her Zodiac</option>
+<option>Aries</option>
+<option>Taurus</option>
+<option>Gemini</option>
+<option>Cancer</option>
+<option>Leo</option>
+<option>Virgo</option>
+<option>Libra</option>
+<option>Scorpio</option>
+<option>Sagittarius</option>
+<option>Capricorn</option>
+<option>Aquarius</option>
+<option>Pisces</option>
+</select>
+
+<button onclick="calculateLove()">Reveal Destiny 💫</button>
+
+<div class="result" id="result"></div>
+</div>
+
+<script>
+
+const zodiacMessages={
+Aries:"She is passionate and fearless.",
+Taurus:"She values emotional warmth and loyalty.",
+Gemini:"She brings energy and intelligence.",
+Cancer:"She loves deeply and sincerely.",
+Leo:"She shines with confidence and charm.",
+Virgo:"She is thoughtful and emotionally attentive.",
+Libra:"She seeks harmony and balance.",
+Scorpio:"Her loyalty runs powerful and deep.",
+Sagittarius:"Life with her feels adventurous.",
+Capricorn:"She builds strong and lasting bonds.",
+Aquarius:"She is unique and beautifully different.",
+Pisces:"Her soul feels dreamy and magical."
+};
+
+/* 💫 AI Paragraph Generator */
+function generateAIParagraph(name,zodiac){
+
+let tones=[
+"Some connections don’t need explanation, they just feel right.",
+"In a world full of randomness, meeting her feels intentional.",
+"There’s a calmness in her presence that makes everything better.",
+"Sometimes destiny writes stories before we even realize it.",
+"Not everyone crosses our path for a reason — but she does."
+];
+
+let emotionalLine=[
+"Being around her feels like comfort and excitement at the same time.",
+"Her energy has a way of making ordinary moments special.",
+"She deserves someone who understands her depth and values her heart.",
+"With her, conversations turn into memories.",
+"There’s something about her that feels rare and unforgettable."
+];
+
+let t=tones[Math.floor(Math.random()*tones.length)];
+let e=emotionalLine[Math.floor(Math.random()*emotionalLine.length)];
+
+return t+" "+zodiacMessages[zodiac]+" "+e+" 💖";
+}
+
+function calculateLove(){
+
+let name=document.getElementById("herName").value.trim();
+let zodiac=document.getElementById("zodiac").value;
+
+if(name===""||zodiac===""){
+alert("Please enter her name and zodiac 😊");
+return;
+}
+
+document.getElementById("bgMusic").play();
+
+/* 💯 1000% Compatibility */
+let scoreText="1000% Compatibility 💞";
+
+let aiParagraph=generateAIParagraph(name,zodiac);
+
+let fullText=
+scoreText+"\n\n"+
+"About "+name+":\n"+
+aiParagraph;
+
+/* Typewriter */
+let i=0;
+let resultDiv=document.getElementById("result");
+resultDiv.innerHTML="";
+
+function typeWriter(){
+if(i<fullText.length){
+resultDiv.innerHTML+=fullText.charAt(i);
+i++;
+setTimeout(typeWriter,20);
+}
+}
+typeWriter();
+
+/* Heart Burst */
+for(let j=0;j<45;j++){
+let heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="💖";
+heart.style.left=Math.random()*window.innerWidth+"px";
+heart.style.top=window.innerHeight/2+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),4000);
+}
+
+}
+
+</script>
+
+</body>
+</html>
